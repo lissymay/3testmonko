@@ -1,0 +1,40 @@
+{
+  "name": "invoice-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HTTP service that generates PDF invoices and emails them via Mailgun using BullMQ.",
+  "main": "dist/api.js",
+  "scripts": {
+    "dev:api": "ts-node-dev --respawn --transpile-only src/api.ts",
+    "dev:worker": "ts-node-dev --respawn --transpile-only src/worker.ts",
+    "build": "tsc -p tsconfig.json",
+    "start:api": "node dist/api.js",
+    "start:worker": "node dist/worker.js",
+    "format": "prettier -w ."
+  },
+  "dependencies": {
+    "bullmq": "^5.58.2",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "form-data": "^4.0.4",
+    "handlebars": "^4.7.8",
+    "html-pdf-node": "^1.0.8",
+    "mailgun.js": "^12.7.0",
+    "pg": "^8.16.3",
+    "pino": "^9.14.0",
+    "pino-http": "^10.5.0",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1",
+    "zod": "^4.1.7"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.23",
+    "@types/node": "^22.18.0",
+    "@types/pg": "^8.18.0",
+    "@types/swagger-jsdoc": "^6.0.4",
+    "@types/swagger-ui-express": "^4.1.8",
+    "prettier": "^3.6.2",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.9.2"
+  }
+}

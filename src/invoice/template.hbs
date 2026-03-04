@@ -1,0 +1,80 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body { font-family: Arial, Helvetica, sans-serif; font-size: 12px; color: #111; }
+      .row { display: flex; justify-content: space-between; gap: 24px; }
+      .box { width: 50%; }
+      h1 { font-size: 22px; margin: 0 0 8px 0; }
+      h2 { font-size: 14px; margin: 0 0 6px 0; }
+      .muted { color: #666; }
+      .meta { margin-top: 8px; }
+      table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+      th, td { padding: 8px; border-bottom: 1px solid #e5e5e5; text-align: left; }
+      th { background: #fafafa; }
+      .right { text-align: right; }
+      .total { font-size: 14px; font-weight: bold; }
+    </style>
+  </head>
+  <body>
+    <div class="row">
+      <div class="box">
+        <h1>Invoice</h1>
+        <div class="meta">
+          <div><span class="muted">Invoice #:</span> {{invoiceNumber}}</div>
+          <div><span class="muted">Issue date:</span> {{issueDate}}</div>
+        </div>
+      </div>
+      <div class="box">
+        <h2>From</h2>
+        <div>{{sender.name}}</div>
+        <div>{{sender.addressLine1}}</div>
+        {{#if sender.addressLine2}}<div>{{sender.addressLine2}}</div>{{/if}}
+        {{#if sender.city}}<div>{{sender.city}}</div>{{/if}}
+        {{#if sender.country}}<div>{{sender.country}}</div>{{/if}}
+        {{#if sender.email}}<div class="muted">{{sender.email}}</div>{{/if}}
+        {{#if sender.phone}}<div class="muted">{{sender.phone}}</div>{{/if}}
+      </div>
+    </div>
+
+    <div class="row" style="margin-top: 18px">
+      <div class="box">
+        <h2>Bill to</h2>
+        <div>{{client.firstName}} {{client.lastName}}</div>
+        <div class="muted">{{client.email}}</div>
+      </div>
+      <div class="box">
+        <h2>Company</h2>
+        <div>{{company.name}}</div>
+        <div>{{company.addressLine1}}</div>
+        {{#if company.addressLine2}}<div>{{company.addressLine2}}</div>{{/if}}
+        {{#if company.city}}<div>{{company.city}}</div>{{/if}}
+        {{#if company.country}}<div>{{company.country}}</div>{{/if}}
+        {{#if company.vatNumber}}<div class="muted">VAT: {{company.vatNumber}}</div>{{/if}}
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Description</th>
+          <th class="right">Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each items}}
+          <tr>
+            <td>{{this.description}}</td>
+            <td class="right">{{this.amountFormatted}}</td>
+          </tr>
+        {{/each}}
+        <tr>
+          <td class="right total">Total</td>
+          <td class="right total">{{totalFormatted}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </body>
+</html>
+
